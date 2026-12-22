@@ -4,21 +4,21 @@
     "spreads": 63,
     "days": 59,
     "apiCode": "kr2701_low",
-    "source_sha256": "b6a2d4eb737c27bd8c6bca2d27cd255e0e1841a33f19f3288b9cdec64268be66"
+    "source_sha256": "aa2f63e4135dd82ef692abc1ba8c4798b7b3537720b0e07135096e933d073a67"
   },
   "high": {
     "pages": 124,
     "spreads": 63,
     "days": 59,
     "apiCode": "kr2701_high",
-    "source_sha256": "88ae4e7d18bc87107cb09faada280ddd77a3a28b0432b0c387b1db9d7a508bd1"
+    "source_sha256": "304198e265b1bd934c91804a441551d7b65cd0012eae508b4fcec888d309c6c9"
   },
   "teen": {
     "pages": 124,
     "spreads": 63,
     "days": 59,
     "apiCode": "kr2701_teen",
-    "source_sha256": "833ffc697f7de2fc40dd541ed482c9152e618ad051084ae0aecc4dc7b4c8c552"
+    "source_sha256": "606cfa05b3af2c86f7c48aa5b6c36f0df2c828935e3b99f3eb0e92b179e1f01c"
   },
   "young": {
     "pages": 124,

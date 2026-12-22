@@ -455,7 +455,7 @@ const isDone = n => n.st === 'fix' && /반영함$/.test(DONE[n.id] || '');
 const doneTag = n => DONE[n.id] ? el('span', { class: isDone(n) ? 'dtag' : 'dtag part', text: (isDone(n) ? '✓ ' : '') + DONE[n.id] }) : null;
 
 // 검수 기록은 구글 시트(Apps Script 웹 앱)에 모은다. claude.ai 안에서는 외부 주소에 쓸 수 없어 GitHub 주소로 안내한다.
-const REVIEW_CONFIG = {"issue": "2027-01-02", "mode": "remote", "sheetUrl": "https://script.google.com/macros/s/AKfycbwpepueY_g4Yd2qHixsk-mgkxv48DWVDWgE8RZF3QzxtDRb5tNR4r1sNVXL6Dm5TGRgZg/exec", "publicUrl": "https://fastkorea12-png.github.io/bibletree-print-review-2701/", "sheetName": "검수_2027_01-02_KR", "bookCodes": {"low": "kr2701_low", "high": "kr2701_high", "teen": "kr2701_teen", "young": "kr2701_young"}};
+const REVIEW_CONFIG = {"issue": "2027-01-02", "mode": "remote", "sheetUrl": "https://script.google.com/macros/s/AKfycbwpepueY_g4Yd2qHixsk-mgkxv48DWVDWgE8RZF3QzxtDRb5tNR4r1sNVXL6Dm5TGRgZg/exec", "publicUrl": "https://bibletree-review-2701.pages.dev/", "sheetName": "검수_2027_01-02_KR", "bookCodes": {"low": "kr2701_low", "high": "kr2701_high", "teen": "kr2701_teen", "young": "kr2701_young"}};
 const LOCAL_MODE = REVIEW_CONFIG.mode === 'local';
 const API_CODES = Object.fromEntries(BOOKS.map(b => [b.code,b.apiCode]));
 const UI_CODES = Object.fromEntries(BOOKS.map(b => [b.apiCode,b.code]));

@@ -2,7 +2,8 @@
 
 11–12월 검수 웹의 화면과 동작을 복사했습니다. 12/22 사용자 승인으로 새 GitHub 공개 저장소·Pages와 새 기록 시트·전용 탭·시트에 묶인 별도 Apps Script 프로젝트를 만들었습니다. 사용자가 Google 권한 승인을 직접 완료했으며 새 기록 서버를 연결했습니다. 공개 페이지에서 테스트 의견 저장·새로고침 조회·삭제 왕복을 확인했고 테스트 기록은 모두 삭제했습니다.
 
-- 공개 주소: https://fastkorea12-png.github.io/bibletree-print-review-2701/
+- 공개 주소: https://bibletree-review-2701.pages.dev/ (Cloudflare Pages, 프로젝트 `bibletree-review-2701`)
+- 이전 주소: https://fastkorea12-png.github.io/bibletree-print-review-2701/ (사용자 확인 뒤 종료 예정, 아직 열려 있음)
 - 저장소: https://github.com/fastkorea12-png/bibletree-print-review-2701
 - 새 기록 시트: https://docs.google.com/spreadsheets/d/1d3HA86QcbwsnnnKQ2nvkwTEo1Q7S_ydoyL-AX8NrtgA/edit
 - 새 Apps Script 프로젝트: https://script.google.com/home/projects/13l5CZg1kBO2sgdDvmTB4RFjqE5mp4CBQZtN2j5ovrAS0ncvxUuNIWj7j/edit
@@ -37,6 +38,32 @@ python3 -m http.server 8271 --bind 127.0.0.1
 `make_site.py`는 PDF SHA-256이 바뀌면 해당 책의 임시 면 PNG를 다시 만듭니다. 기존 임시 이미지가 남아 있어도 새 PDF를 놓치지 않습니다. `data.json`에 원본 PDF 해시와 API 책 코드를 저장합니다. `_tmp/`는 공개하지 않습니다.
 
 Orca의 `BibleTree 2701 review` 터미널에서 로컬 서버를 유지합니다. 종료하려면 해당 터미널에서 Ctrl+C를 누릅니다.
+
+## Cloudflare에 다시 배포하는 법
+
+`build_index.py`까지 끝낸 뒤 실행합니다. `index.html`과 `img/`(260개)만 임시 폴더에 모아 올리므로 문서·도구·테스트·Apps Script는 공개되지 않습니다. 검색 제외(noindex)도 함께 적용됩니다.
+
+```sh
+cd /Users/kimchoongman/orca/projects/bibletree-print-review-2701
+DRY_RUN=1 tools/deploy_pages.sh   # 올릴 파일만 확인
+tools/deploy_pages.sh             # 배포
+python3 tests/verify_public.py hash        # 로컬과 파일이 같은지
+python3 tests/verify_public.py view        # 390·1280 폭 4권 전체 펼침
+python3 tests/verify_public.py roundtrip   # 의견 저장·조회·삭제(자기 기록만)
+```
+
+- wrangler는 npx로만 쓰고 전역 설치하지 않습니다. 로그인 확인은 `npx -y wrangler@4 whoami`.
+- GitHub에 push해도 Cloudflare에는 자동 배포되지 않습니다. 이전 주소가 살아 있는 동안에는 push와 배포를 둘 다 해야 내용이 같습니다.
+
+## 맞춤 주소를 붙일 때 (아직 신청하지 않음)
+
+후보 `review.bibletree.healthyeduministry.com`. 순서를 지켜야 합니다. Cloudflare 등록 전에 CNAME부터 넣으면 522 오류가 납니다.
+
+1. Cloudflare 대시보드 → Workers & Pages → bibletree-review-2701 → Custom domains → Set up a custom domain → 주소 입력 → Continue.
+2. 도메인 관리자가 AWS Route53의 `healthyeduministry.com` 영역에 추가: 유형 `CNAME`, 이름 `review.bibletree`, 값 `bibletree-review-2701.pages.dev`.
+3. 연결 확인 뒤 `review-config.json`의 `publicUrl`을 바꾸고 다시 빌드·배포.
+
+하위 주소라 네임서버는 옮기지 않아도 됩니다. 2026-12-22 조회에서 이 도메인에 CAA 레코드와 같은 이름의 기존 레코드는 없었습니다. 공식 문서: https://developers.cloudflare.com/pages/configuration/custom-domains/
 
 ## 이름·확인·의견 기능
 

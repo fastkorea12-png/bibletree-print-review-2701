@@ -1,6 +1,6 @@
 {
   "repositoryUrl": "https://github.com/fastkorea12-png/bibletree-print-review-2701",
-  "publicUrl": "https://fastkorea12-png.github.io/bibletree-print-review-2701/",
+  "publicUrl": "https://bibletree-review-2701.pages.dev/",
   "spreadsheetId": "1d3HA86QcbwsnnnKQ2nvkwTEo1Q7S_ydoyL-AX8NrtgA",
   "spreadsheetUrl": "https://docs.google.com/spreadsheets/d/1d3HA86QcbwsnnnKQ2nvkwTEo1Q7S_ydoyL-AX8NrtgA/edit",
   "sheetName": "검수_2027_01-02_KR",
@@ -24,5 +24,7 @@
     "modifiedByThisWorker": false
   },
   "testRecordsRemaining": 0,
-  "illustrationDates": 59
+  "illustrationDates": 59,
+  "previousPublicUrl": "https://fastkorea12-png.github.io/bibletree-print-review-2701/",
+  "pagesProject": "bibletree-review-2701"
 }

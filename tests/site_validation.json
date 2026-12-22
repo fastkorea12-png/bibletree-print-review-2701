@@ -1,0 +1,30 @@
+{
+  "low": {
+    "pages": 124,
+    "spreads": 63,
+    "days": 59,
+    "apiCode": "kr2701_low",
+    "source_sha256": "6c5cf37091411dfb4b2c8537425fc9e5a35ed9c40ee91302cd26e4fb5d16dbc8"
+  },
+  "high": {
+    "pages": 124,
+    "spreads": 63,
+    "days": 59,
+    "apiCode": "kr2701_high",
+    "source_sha256": "be7e060519c1e00e341af3e1da5000af939b9f29d29cd65fa89fbdccb80b8c48"
+  },
+  "teen": {
+    "pages": 124,
+    "spreads": 63,
+    "days": 59,
+    "apiCode": "kr2701_teen",
+    "source_sha256": "d169e62ea1d33cc1ea761cccdbdfee2c25c453d01c7f46d2a3b45d9f0eb2835a"
+  },
+  "young": {
+    "pages": 124,
+    "spreads": 63,
+    "days": 59,
+    "apiCode": "kr2701_young",
+    "source_sha256": "7f818ffb5def30946e96a3742baf7bf1f9a8cf69807bc1dbe9e435571509f324"
+  }
+}

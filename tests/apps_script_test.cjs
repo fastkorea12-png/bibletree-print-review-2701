@@ -1,0 +1,17 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert');
+const source=fs.readFileSync('apps-script/Code.gs','utf8');
+const rows=[['legacy',1,'old','low',2,'ok','','old-token']];
+let missing=false;
+const sheet={getLastRow:()=>rows.length+1,getRange:(r,c,n,w)=>({getValues:()=>rows.slice(r-2,r-2+n).map(row=>row.slice(c-1,c-1+w))}),appendRow:r=>rows.push(r),deleteRow:r=>rows.splice(r-2,1)};
+const context={SpreadsheetApp:{getActiveSpreadsheet:()=>({getSheetByName:name=>{assert.equal(name,'검수_2027_01-02_KR');return missing?null:sheet;}})},LockService:{getScriptLock:()=>({waitLock:()=>{},releaseLock:()=>{}})},Utilities:{getUuid:()=> 'test-uuid'},ContentService:{MimeType:{JSON:'json'},createTextOutput:s=>({setMimeType:()=>JSON.parse(s)})},console};
+vm.createContext(context);vm.runInContext(source,context);
+const post=d=>context.doPost({postData:{contents:JSON.stringify(d)}});
+const request={action:'add',name:'local-test',book:'kr2701_low',spread:62,st:'fix',text:'=formula',token:'test-token'};
+assert.equal(post({...request,book:'low'}).ok,false);
+assert.equal(post({...request,spread:63}).ok,false);
+const saved=post(request);assert.equal(saved.ok,true);assert.equal(saved.notes.length,1);assert.equal(saved.notes[0].book,'kr2701_low');assert.equal(rows[1][6],"'=formula");
+post({action:'delete',id:'legacy',token:'old-token'});assert.equal(rows[0][0],'legacy');
+post({action:'delete',id:saved.id,token:'wrong-token'});assert.equal(rows.length,2);
+post({action:'delete',id:saved.id,token:'test-token'});assert.equal(rows.length,1);
+missing=true;assert.equal(context.doGet().error,'missing_issue_sheet');
+console.log('PASS: isolated tab, new book codes, 0..62 bounds, legacy filtering, ownership, formula escaping, missing-tab failure');

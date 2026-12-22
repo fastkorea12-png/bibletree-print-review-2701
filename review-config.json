@@ -1,0 +1,13 @@
+{
+  "issue": "2027-01-02",
+  "mode": "local",
+  "sheetUrl": "",
+  "publicUrl": "",
+  "sheetName": "검수_2027_01-02_KR",
+  "bookCodes": {
+    "low": "kr2701_low",
+    "high": "kr2701_high",
+    "teen": "kr2701_teen",
+    "young": "kr2701_young"
+  }
+}

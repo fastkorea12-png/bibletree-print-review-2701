@@ -1,7 +1,13 @@
 # 바이블트리 2027년 1–2월 인쇄 검수 웹
 
-11–12월 검수 웹의 화면과 동작을 복사한 **로컬 준비본**입니다. 공개 저장소 생성·push·Pages 게시·Apps Script 배포·시트 변경은 하지 않았습니다.
+11–12월 검수 웹의 화면과 동작을 복사했습니다. 12/22 사용자 승인으로 새 GitHub 공개 저장소·Pages와 새 기록 시트·전용 탭·시트에 묶인 별도 Apps Script 프로젝트를 만들었습니다. 기록 서버 배포와 왕복 검증은 아직 진행 중이며 현재 페이지는 로컬 저장 모드입니다.
 
+- 공개 주소: https://fastkorea12-png.github.io/bibletree-print-review-2701/
+- 저장소: https://github.com/fastkorea12-png/bibletree-print-review-2701
+- 새 기록 시트: https://docs.google.com/spreadsheets/d/1d3HA86QcbwsnnnKQ2nvkwTEo1Q7S_ydoyL-AX8NrtgA/edit
+- 새 Apps Script 프로젝트: https://script.google.com/home/projects/13l5CZg1kBO2sgdDvmTB4RFjqE5mp4CBQZtN2j5ovrAS0ncvxUuNIWj7j/edit
+- Apps Script 웹 앱 주소: 배포 준비 중
+- 저장·조회·삭제 왕복: 아직 미실행
 - 로컬 주소: http://127.0.0.1:8271/
 - 원본 조판 폴더: `/Users/kimchoongman/orca/projects/바이블트리/집필/2027-01-02_인쇄`
 - 현재 기록 모드: **로컬 저장**. 이름·확인·의견은 이 브라우저에만 저장되며 다른 검수자에게 공유되지 않습니다.
@@ -55,9 +61,9 @@ Orca의 `BibleTree 2701 review` 터미널에서 로컬 서버를 유지합니다
 - `setupIssueSheetAfterApproval()`은 **승인 후 수동 실행할 준비 코드**입니다. 아직 실행하지 않았습니다. 8열 헤더를 가진 전용 탭을 생성합니다.
 - `node tests/apps_script_test.cjs`는 메모리 시트 대역만 사용하며 외부 API에 접근하지 않습니다. 기존 코드 거부, 별도 탭, 0–62 범위, 기존 호 필터, 본인 삭제, 수식 문자 처리를 검사합니다.
 
-## 게시 전 승인과 게시 절차
+## 승인된 게시 범위와 절차
 
-다음 외부 변경은 모두 사용자 승인 뒤에 진행합니다.
+다음 외부 변경은 12/22 사용자가 승인했습니다. GitHub 생성·push·Pages와 새 시트·프로젝트 생성은 완료했고 웹 앱 배포를 진행 중입니다.
 
 1. GitHub의 새 `bibletree-print-review-2701` 저장소 생성 및 공개 범위 결정.
 2. 로컬 파일 git commit·push 및 GitHub Pages 게시 설정.

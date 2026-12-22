@@ -18,10 +18,14 @@ for b in data['books']:
     pdf=source/f'pdf/BibleTree_2027_01-02_{b["age"]}_KR_{b["paper"]}.pdf'
     assert hashlib.sha256(pdf.read_bytes()).hexdigest()==b['source_sha256']
     result[b['code']]={'pages':124,'spreads':63,'days':59,'apiCode':b['apiCode'],'source_sha256':b['source_sha256']}
-assert config['mode']=='local' and config['sheetUrl']==''
+assert config['mode'] in ('local','remote')
+if config['mode']=='local':assert config['sheetUrl']==''
+else:assert config['sheetUrl'].startswith('https://script.google.com/macros/s/')
 html=(root/'index.html').read_text()
-assert 'bibletree-print-review-1112' not in html and 'script.google.com/macros' not in html
+assert 'bibletree-print-review-1112' not in html
+if config['mode']=='local':assert 'script.google.com/macros' not in html
+else:assert config['sheetUrl'] in html
 assert 'const DONE = {};' in html
 assert all(marker not in html for marker in ['/*DATA*/','/*CONFIG*/'])
 (root/'tests/site_validation.json').write_text(json.dumps(result,ensure_ascii=False,indent=2))
-print('PASS: 4 x 63 spreads, all 124 pages once, 59 dates, 260 JPEG assets, exact PDF hashes, isolated books and no live endpoint')
+print('PASS: 4 x 63 spreads, all 124 pages once, 59 dates, 260 JPEG assets, exact PDF hashes, isolated books, mode='+config['mode'])

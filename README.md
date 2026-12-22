@@ -6,7 +6,7 @@
 - 저장소: https://github.com/fastkorea12-png/bibletree-print-review-2701
 - 새 기록 시트: https://docs.google.com/spreadsheets/d/1d3HA86QcbwsnnnKQ2nvkwTEo1Q7S_ydoyL-AX8NrtgA/edit
 - 새 Apps Script 프로젝트: https://script.google.com/home/projects/13l5CZg1kBO2sgdDvmTB4RFjqE5mp4CBQZtN2j5ovrAS0ncvxUuNIWj7j/edit
-- Apps Script 웹 앱 주소: 배포 준비 중
+- Apps Script 웹 앱 주소: 아직 없음 — 새 배포 창의 사용자 Google 액세스 승인 대기
 - 저장·조회·삭제 왕복: 아직 미실행
 - 로컬 주소: http://127.0.0.1:8271/
 - 원본 조판 폴더: `/Users/kimchoongman/orca/projects/바이블트리/집필/2027-01-02_인쇄`

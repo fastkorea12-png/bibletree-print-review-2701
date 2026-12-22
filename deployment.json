@@ -6,9 +6,21 @@
   "sheetName": "검수_2027_01-02_KR",
   "account": "fastkorea12@gmail.com",
   "scriptProjectUrl": "https://script.google.com/home/projects/13l5CZg1kBO2sgdDvmTB4RFjqE5mp4CBQZtN2j5ovrAS0ncvxUuNIWj7j/edit",
-  "webAppUrl": null,
-  "recordMode": "local",
-  "roundtrip": "pending",
+  "webAppUrl": "https://script.google.com/macros/s/AKfycbwpepueY_g4Yd2qHixsk-mgkxv48DWVDWgE8RZF3QzxtDRb5tNR4r1sNVXL6Dm5TGRgZg/exec",
+  "recordMode": "remote",
+  "roundtrip": "pending_public_ui_test",
   "scriptProjectId": "13l5CZg1kBO2sgdDvmTB4RFjqE5mp4CBQZtN2j5ovrAS0ncvxUuNIWj7j",
-  "codeApplied": true
+  "codeApplied": true,
+  "deploymentStatus": "deployed",
+  "executeAs": "fastkorea12@gmail.com",
+  "access": "ANYONE",
+  "oauthApprovedByUser": true,
+  "deploymentName": "2027년 1–2월 한국어 인쇄 검수 기록 v1",
+  "reserveDeployment": {
+    "description": "예비 배포 — 변경하지 않음",
+    "name": "제목 없음",
+    "version": 2,
+    "identifierHint": "AKfycbzeE7…sA/exec",
+    "modifiedByThisWorker": false
+  }
 }

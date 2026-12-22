@@ -1,7 +1,7 @@
 {
   "issue": "2027-01-02",
-  "mode": "local",
-  "sheetUrl": "",
+  "mode": "remote",
+  "sheetUrl": "https://script.google.com/macros/s/AKfycbwpepueY_g4Yd2qHixsk-mgkxv48DWVDWgE8RZF3QzxtDRb5tNR4r1sNVXL6Dm5TGRgZg/exec",
   "publicUrl": "https://fastkorea12-png.github.io/bibletree-print-review-2701/",
   "sheetName": "검수_2027_01-02_KR",
   "bookCodes": {

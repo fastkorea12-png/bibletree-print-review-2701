@@ -326,7 +326,7 @@ td.txt { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 220px; }
 
 <main class="wrap">
   <section id="overview" aria-labelledby="ov-h">
-    <div class="head"><span class="eyebrow">네 권 한눈에</span><h2 id="ov-h">1–2월호 교정쇄 · 12월 22일</h2><p>에이프린트 무선제본 · 도련 사방 2mm · 책등 6.17mm · CMYK</p></div>
+    <div class="head"><span class="eyebrow">네 권 한눈에</span><h2 id="ov-h">1–2월호 교정쇄 · 12월 23일</h2><p>필수 교정 반영 · 4권 각 124면 · 확정 표지 A안 · 책등·삽화 해상도는 인쇄소 확인 전 검수용</p></div>
     <div class="ov" id="ov"></div>
   </section>
 
@@ -335,7 +335,7 @@ td.txt { white-space: pre-wrap; overflow-wrap: anywhere; min-width: 220px; }
     <div class="cover">
       <figure>
         <div class="img" id="cv-img"><img id="cv-pic" alt="" width="1845" height="1286"><div class="spine" id="cv-spine"></div></div>
-        <figcaption><span>← 뒤표지</span><span>책등 6.17mm (점선)</span><span>앞표지 →</span></figcaption>
+        <figcaption><span>← 뒤표지</span><span>검수용 책등 6.17mm (점선)</span><span>앞표지 →</span></figcaption>
       </figure>
       <div class="notes-list" id="cv-notes"></div>
     </div>
@@ -409,7 +409,7 @@ const BOOK_INFO = {
   teen:  { color: '#1e9a82', size: 'A5 148×210', work: '152×214', cover: '302.17×210', coverWork: '306.17×214' },
   young: { color: '#2c4a7a', size: 'A5 148×210', work: '152×214', cover: '302.17×210', coverWork: '306.17×214' },
 };
-const COVER_NOTES = {"kids": [["표지", "현재 표지 PDF를 그대로 사용합니다. 이번 재조판은 본문을 대상으로 합니다."], ["상태", "사용자 결정에 따른 제목 제거 설정은 준비되어 있으며, 표지 PDF는 이번 작업에서 교체하지 않았습니다."]], "teen": [["표지", "현재 표지 PDF를 그대로 사용합니다. 이번 재조판은 본문을 대상으로 합니다."], ["상태", "사용자 결정에 따른 제목 제거 설정은 준비되어 있으며, 표지 PDF는 이번 작업에서 교체하지 않았습니다."]], "young": [["표지", "현재 표지 PDF를 그대로 사용합니다. 이번 재조판은 본문을 대상으로 합니다."], ["상태", "사용자 결정에 따른 제목 제거 설정은 준비되어 있으며, 표지 PDF는 이번 작업에서 교체하지 않았습니다."]]};
+const COVER_NOTES = {"kids": [["확정 A안", "눈 속에 뿌리내린 나무 · 뒤표지 골로새서 2:7. 승인된 제목 미표기 방침을 유지했습니다."], ["검수용 표지", "책등 6.17mm는 지난 호 값이며 이번 124면·용지 기준으로 인쇄소 확인이 필요합니다. 삽화 원본 1055×1491px의 실제 해상도는 A4 약 127ppi / A5 약 180ppi입니다. 인쇄용 채택·실물 교정은 미확정입니다.", true]], "teen": [["확정 A안", "눈 속에 뿌리내린 나무 · 뒤표지 골로새서 2:7. 승인된 제목 미표기 방침을 유지했습니다."], ["검수용 표지", "책등 6.17mm는 지난 호 값이며 이번 124면·용지 기준으로 인쇄소 확인이 필요합니다. 삽화 원본 1055×1491px의 실제 해상도는 A4 약 127ppi / A5 약 180ppi입니다. 인쇄용 채택·실물 교정은 미확정입니다.", true]], "young": [["확정 A안", "눈 속에 뿌리내린 나무 · 뒤표지 골로새서 2:7. 승인된 제목 미표기 방침을 유지했습니다."], ["검수용 표지", "책등 6.17mm는 지난 호 값이며 이번 124면·용지 기준으로 인쇄소 확인이 필요합니다. 삽화 원본 1055×1491px의 실제 해상도는 A4 약 127ppi / A5 약 180ppi입니다. 인쇄용 채택·실물 교정은 미확정입니다.", true]]};
 const ANATOMY = {
   kids: [
     ['1면 · 왼쪽 짝수 면', [
@@ -521,7 +521,7 @@ function renderCover() {
     list.append(el('div', {}, el('h3', {}, h, tag ? el('span', { class: 'tag', text: '시안 · 확인 필요' }) : null), el('p', { text: p })));
   }
   const specs = $('cv-specs'); specs.replaceChildren();
-  for (const [k, v] of [['재단 (펼침)', `${info.cover}mm`], ['작업 (도련 포함)', `${info.coverWork}mm`], ['책등', '6.17mm'], ['도련', '사방 2mm'], ['색', 'CMYK · QR 검정 한 색'], ['그림', '300ppi CMYK']]) {
+  for (const [k, v] of [['재단 (펼침)', `${info.cover}mm`], ['작업 (도련 포함)', `${info.coverWork}mm`], ['책등', '6.17mm · 인쇄소 미확정'], ['도련', '사방 2mm'], ['색', 'CMYK · QR 검정 한 색'], ['그림 원본', book.paper === 'A4' ? '약 127ppi · 검수용' : '약 180ppi · 검수용']]) {
     specs.append(el('div', {}, el('span', { text: k }), el('b', { text: v })));
   }
 }

@@ -1,0 +1,11 @@
+{
+  "id": "01ee7ea4-41bb-49ac-a56d-f0783ce6304b",
+  "ok": true,
+  "result": {
+    "result": "{\"loaded\":true,\"mode\":\"remote\",\"results\":[{\"bad\":[],\"book\":\"low\",\"cover\":1845,\"overflow\":0,\"spreads\":63},{\"bad\":[],\"book\":\"high\",\"cover\":1845,\"overflow\":0,\"spreads\":63},{\"bad\":[],\"book\":\"teen\",\"cover\":1785,\"overflow\":0,\"spreads\":63},{\"bad\":[],\"book\":\"young\",\"cover\":1785,\"overflow\":0,\"spreads\":63}],\"width\":390}",
+    "origin": "https://bibletree-review-2701.pages.dev/"
+  },
+  "_meta": {
+    "runtimeId": "40b55e46-c48b-4a93-8c83-e1bb5f895927"
+  }
+}

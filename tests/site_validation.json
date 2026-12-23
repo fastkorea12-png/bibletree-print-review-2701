@@ -4,27 +4,27 @@
     "spreads": 63,
     "days": 59,
     "apiCode": "kr2701_low",
-    "source_sha256": "aa2f63e4135dd82ef692abc1ba8c4798b7b3537720b0e07135096e933d073a67"
+    "source_sha256": "fa265e49445c7d65ea3e48e90538222890544705b3fdf750427922029092cd7b"
   },
   "high": {
     "pages": 124,
     "spreads": 63,
     "days": 59,
     "apiCode": "kr2701_high",
-    "source_sha256": "304198e265b1bd934c91804a441551d7b65cd0012eae508b4fcec888d309c6c9"
+    "source_sha256": "ddba06c1fd0357be4ba3a3c218297689ba8bd54a1e844724cd175c6be53f9683"
   },
   "teen": {
     "pages": 124,
     "spreads": 63,
     "days": 59,
     "apiCode": "kr2701_teen",
-    "source_sha256": "606cfa05b3af2c86f7c48aa5b6c36f0df2c828935e3b99f3eb0e92b179e1f01c"
+    "source_sha256": "ab546f9f52f04134b2da015e574cb899090a04ed40763e4f22dd65b203c49c26"
   },
   "young": {
     "pages": 124,
     "spreads": 63,
     "days": 59,
     "apiCode": "kr2701_young",
-    "source_sha256": "066da970b3be4ff87e82c200d9df0b7cfa0a60187eae85fb76d52883a55966fd"
+    "source_sha256": "c4a81fe9b58ec763707b20f6dc96679337ec9fbd7c5f4665cc96e49c6f03c79a"
   }
 }
